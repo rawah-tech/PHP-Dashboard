@@ -1,0 +1,61 @@
+name: PHP security checks
+
+on:
+  push:
+    branches: [main, "security/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: bdmw_test
+          MYSQL_USER: dashboard
+          MYSQL_PASSWORD: integration-only
+          MYSQL_ROOT_PASSWORD: root-integration-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -u root -proot-integration-only"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      DB_HOST: 127.0.0.1
+      DB_NAME: bdmw_test
+      DB_USER: dashboard
+      DB_PASSWORD: integration-only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: mysqli, curl
+      - name: Check first-party PHP syntax
+        run: |
+          set -eu
+          find . -maxdepth 1 -name '*.php' -print0 | xargs -0 -n1 php -l
+          find ./exsl ./scripts ./tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Start local PHP server
+        run: |
+          php -S 127.0.0.1:18765 -t . > /tmp/php-dashboard-server.log 2>&1 &
+          for i in $(seq 1 25); do
+            if curl -fsS http://127.0.0.1:18765/auth-signin.php > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/php-dashboard-server.log
+          exit 1
+      - name: Run database-backed security integration suite
+        run: php tests/security_integration.php
+      - name: Server error details on failure
+        if: failure()
+        run: tail -n 120 /tmp/php-dashboard-server.log || true

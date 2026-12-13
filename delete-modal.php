@@ -16,6 +16,7 @@
                                                                                     <div class="modal-footer">
 
                                                                                     <form action="manage.php" method="POST">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                                                                         <input type="hidden" name="DeleteId" value="<?php echo $row['id']; ?>">
                                                                                         <button class="btn btn-danger" type="submit" name="DeleteBtn">Yes</button>
                                                                                         </form>

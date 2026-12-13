@@ -10,6 +10,7 @@
                 <div class="modal-body">
 				<div class="container-fluid">
                 <form action="manage.php" method="POST">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                 <input type="hidden" style="width:350px;" class="form-control" id="id" name="id" >
 					<div class="form-group input-group">
 						<span class="input-group-addon" style="width:150px;">Edit Area name:</span>

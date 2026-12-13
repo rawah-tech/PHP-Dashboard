@@ -30,6 +30,7 @@ include('include/navbar.php');
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <form action="manage.php" method="POST">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                                                         <div class="form-group">
                                                             <label for="exampleInputEmail1">Email address</label>
                                                             <input type="email" class="form-control" required id="exampleInputEmail1" aria-describedby="emailHelp" name="email" placeholder="Enter email">
@@ -111,16 +112,16 @@ include('include/navbar.php');
                                                 ?>
                                                     <tr>
                                                         <td>
-                                                            <h6 id="idd<?php echo $row['id']; ?>" class="m-0"><?php echo $row['id']; ?></h6>
+                                                            <h6 id="idd<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="first_name<?php echo $row['id']; ?>" class="m-0"><?php echo $row['first_name']; ?></h6>
+                                                            <h6 id="first_name<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['first_name'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="email<?php echo $row['id']; ?>" class="m-0"><?php echo $row['email']; ?></h6>
+                                                            <h6 id="email<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['email'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
-                                                        <h6 style="display:none;" id="password_hash<?php echo $row['id']; ?>" class="m-0"><?php echo $row['password_hash']; ?></h6>
-                                                        <h6 style="display:none;" id="usertype<?php echo $row['id']; ?>" class="m-0"><?php echo $row['usertype']; ?></h6>
+                                                        <h6 style="display:none;" id="password_hash<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['password_hash'], ENT_QUOTES, 'UTF-8'); ?></h6>
+                                                        <h6 style="display:none;" id="usertype<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['usertype'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         <td>
                                                             <a  data-toggle="modal" data-target="#delete2" class="label theme-bg2 text-white f-12">Delete</a>
                                                                <!--Modal-->
@@ -141,7 +142,8 @@ include('include/navbar.php');
                                                                                     <div class="modal-footer">
 
                                                                                     <form action="manage.php" method="POST">
-                                                                        <input type="hidden" name="DeleteId" value="<?php echo $row['id']; ?>">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+                                                                        <input type="hidden" name="DeleteId" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>">
                                                                                         <button class="btn btn-danger" type="submit" name="DeleteBtn">Yes</button>
                                                                                         </form>
                                                                                         <button type="button" class="btn btn-primary" data-dismiss="modal">No</button>
@@ -150,7 +152,7 @@ include('include/navbar.php');
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo $row['id']; ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
+                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
                                                         
                                                     </td>
                                                     </tr>
@@ -185,16 +187,16 @@ include('include/navbar.php');
                                                 ?>
                                                  <tr>
                                                         <td>
-                                                            <h6 id="idd<?php echo $row['id']; ?>" class="m-0"><?php echo $row['id']; ?></h6>
+                                                            <h6 id="idd<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="first_name<?php echo $row['id']; ?>" class="m-0"><?php echo $row['first_name']; ?></h6>
+                                                            <h6 id="first_name<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['first_name'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="email<?php echo $row['id']; ?>" class="m-0"><?php echo $row['email']; ?></h6>
+                                                            <h6 id="email<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['email'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
-                                                        <h6 style="display:none;" id="password_hash<?php echo $row['id']; ?>" class="m-0"><?php echo $row['password_hash']; ?></h6>
-                                                        <h6 style="display:none;" id="usertype<?php echo $row['id']; ?>" class="m-0"><?php echo $row['usertype']; ?></h6>
+                                                        <h6 style="display:none;" id="password_hash<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['password_hash'], ENT_QUOTES, 'UTF-8'); ?></h6>
+                                                        <h6 style="display:none;" id="usertype<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['usertype'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         <td>
                                                             <a  data-toggle="modal" data-target="#delete3" class="label theme-bg2 text-white f-12">Delete</a>
                                                                <!--Modal-->
@@ -215,7 +217,8 @@ include('include/navbar.php');
                                                                                     <div class="modal-footer">
 
                                                                                     <form action="manage.php" method="POST">
-                                                                        <input type="hidden" name="DeleteId" value="<?php echo $row['id']; ?>">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+                                                                        <input type="hidden" name="DeleteId" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>">
                                                                                         <button class="btn btn-danger" type="submit" name="DeleteBtn">Yes</button>
                                                                                         </form>
                                                                                         <button type="button" class="btn btn-primary" data-dismiss="modal">No</button>
@@ -224,7 +227,7 @@ include('include/navbar.php');
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo $row['id']; ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
+                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
                                                         
                                                     </td>
                                                     </tr>
@@ -259,22 +262,22 @@ include('include/navbar.php');
                                                 ?>
                                                 <tr>
                                                         <td>
-                                                            <h6 id="idd<?php echo $row['id']; ?>" class="m-0"><?php echo $row['id']; ?></h6>
+                                                            <h6 id="idd<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="first_name<?php echo $row['id']; ?>" class="m-0"><?php echo $row['first_name']; ?></h6>
+                                                            <h6 id="first_name<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['first_name'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="email<?php echo $row['id']; ?>" class="m-0"><?php echo $row['email']; ?></h6>
+                                                            <h6 id="email<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['email'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
-                                                        <h6 style="display:none;" id="password_hash<?php echo $row['id']; ?>" class="m-0"><?php echo $row['password_hash']; ?></h6>
-                                                        <h6 style="display:none;" id="usertype<?php echo $row['id']; ?>" class="m-0"><?php echo $row['usertype']; ?></h6>
+                                                        <h6 style="display:none;" id="password_hash<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['password_hash'], ENT_QUOTES, 'UTF-8'); ?></h6>
+                                                        <h6 style="display:none;" id="usertype<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['usertype'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         <td>
                                                             <a  data-toggle="modal" data-target="#delete" class="label theme-bg2 text-white f-12">Delete</a>
                                                             <?php
                                                             include('delete-modal.php');
                                                             ?>
-                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo $row['id']; ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
+                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
                                                         
                                                     </td>
                                                     </tr>
@@ -308,22 +311,22 @@ include('include/navbar.php');
                                                 ?>
                                                 <tr>
                                                         <td>
-                                                            <h6 id="idd<?php echo $row['id']; ?>" class="m-0"><?php echo $row['id']; ?></h6>
+                                                            <h6 id="idd<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="first_name<?php echo $row['id']; ?>" class="m-0"><?php echo $row['first_name']; ?></h6>
+                                                            <h6 id="first_name<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['first_name'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="email<?php echo $row['id']; ?>" class="m-0"><?php echo $row['email']; ?></h6>
+                                                            <h6 id="email<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['email'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
-                                                        <h6 style="display:none;" id="password_hash<?php echo $row['id']; ?>" class="m-0"><?php echo $row['password_hash']; ?></h6>
-                                                        <h6 style="display:none;" id="usertype<?php echo $row['id']; ?>" class="m-0"><?php echo $row['usertype']; ?></h6>
+                                                        <h6 style="display:none;" id="password_hash<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['password_hash'], ENT_QUOTES, 'UTF-8'); ?></h6>
+                                                        <h6 style="display:none;" id="usertype<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['usertype'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         <td>
                                                             <a  data-toggle="modal" data-target="#delete" class="label theme-bg2 text-white f-12">Delete</a>
                                                             <?php
                                                             include('delete-modal.php');
                                                             ?>
-                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo $row['id']; ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
+                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
                                                         
                                                     </td>
                                                     </tr>

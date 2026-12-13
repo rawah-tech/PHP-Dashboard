@@ -1,6 +1,6 @@
 <?php
-session_start();
-
+require_once __DIR__ . '/auth.php';
+dashboard_start_session();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -48,15 +48,15 @@ session_start();
                     </div>
                     <h3 class="mb-4">Login</h3>
                     <form action="manage.php" method="POST">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+                    <?php if (!empty($_SESSION['status'])): ?><p role="alert" class="text-danger"><?php echo htmlspecialchars((string) $_SESSION['status'], ENT_QUOTES, 'UTF-8'); unset($_SESSION['status']); ?></p><?php endif; ?>
                     <div class="input-group mb-3">
                         <input type="text" class="form-control" placeholder="Enter Your Name" required name="first_name">
                     </div>
                     <div class="input-group mb-4">
-                        <input type="password" class="form-control" placeholder="Enter Your password" required name="password_hash">
+                        <input type="password" class="form-control" placeholder="Enter Your password" required name="password">
                     </div>
-                    <div class="input-group mb-3">
-                        <input type="text" class="form-control" placeholder="Enter Your Auothority" required name="usertype">
-                    </div>
+
                    <!--  <div class="form-group text-left">
                         <div class="checkbox checkbox-fill d-inline">
                             <input type="checkbox" name="checkbox-fill-1" id="checkbox-fill-a1" checked="">

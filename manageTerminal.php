@@ -30,6 +30,7 @@ include('include/navbar.php');
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <form action="manage.php" method="POST">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                                                         <div class="form-group">
                                                             <label for="exampleInputEmail1">Terminal id</label>
                                                             <input type="number" class="form-control" required  name="terminal" placeholder="Enter terminal id">
@@ -47,7 +48,7 @@ $query_run2 = mysqli_query($connection, $query2);
 if (mysqli_num_rows($query_run2) > 0) {
     while ($row2 = mysqli_fetch_assoc($query_run2)) {
 ?>
-                                                                       <option class="form-control" value=<?php echo $row2['id']; ?>><?php echo $row2['area-name']; ?></option>
+                                                                       <option class="form-control" value=<?php echo htmlspecialchars((string) $row2['id'], ENT_QUOTES, 'UTF-8'); ?>><?php echo htmlspecialchars((string) $row2['area-name'], ENT_QUOTES, 'UTF-8'); ?></option>
                                                         <?php
                                                             }
                                                         } else {
@@ -107,13 +108,13 @@ if (mysqli_num_rows($query_run2) > 0) {
                                                 ?>
                                                     <tr>
                                                         <td>
-                                                            <h6 id="idd<?php echo $row['id']; ?>" class="m-0"><?php echo $row['terminal_id']; ?></h6>
+                                                            <h6 id="idd<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['terminal_id'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="active<?php echo $row['id']; ?>" class="m-0"><?php echo $row['active']; ?></h6>
+                                                            <h6 id="active<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['active'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="area<?php echo $row['id']; ?>" class="m-0"><?php echo $row['area']; ?></h6>
+                                                            <h6 id="area<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['area'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
                                                             <a  data-toggle="modal" data-target="#delete4" class="label theme-bg2 text-white f-12">Delete</a>
@@ -135,7 +136,8 @@ if (mysqli_num_rows($query_run2) > 0) {
                                                                                     <div class="modal-footer">
 
                                                                                     <form action="manage.php" method="POST">
-                                                                        <input type="hidden" name="DeleteId" value="<?php echo $row['id']; ?>">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+                                                                        <input type="hidden" name="DeleteId" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>">
                                                                                         <button class="btn btn-danger" type="submit" name="DeleteBtnTer">Yes</button>
                                                                                         </form>
                                                                                         <button type="button" class="btn btn-primary" data-dismiss="modal">No</button>
@@ -145,13 +147,13 @@ if (mysqli_num_rows($query_run2) > 0) {
                                                                         </div>
                                                                     </div>
                                                                     <!-- <form action="edit-ter.php" method="POST">
-                                                                        <input type="hidden" name="EditId" value="<?php echo $row['id']; ?>">
-                                                             <button type="submit" name="EditBtn" style=" background-color: white;border: none;" class="edit" value="<?php echo $row['id']; ?>">
+                                                                        <input type="hidden" name="EditId" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>">
+                                                             <button type="submit" name="EditBtn" style=" background-color: white;border: none;" class="edit" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>">
                                                             <a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button> 
                                                             </form> -->
 
                                                            <!--  <form action="edit-ter.php" method="POST">
-                                                                        <input type="hidden" name="EditId" value="<?php echo $row['id']; ?>">
+                                                                        <input type="hidden" name="EditId" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>">
                                                                         <button class="btn btn-success btn-mini btn-round" type="submit" name="EditBtn">
                                                                         <a href="#!" class="label theme-bg text-white f-12 edit">Edit</a>
                                                                         </button>
@@ -194,6 +196,7 @@ if (mysqli_num_rows($query_run2) > 0) {
                 <div class="modal-body">
 				<div class="container-fluid">
                 <form action="manage.php" method="POST">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                 <input type="number" style="width:350px;" class="form-control" id="id" name="id" >
 					<div class="form-group input-group">
 						<span class="input-group-addon" style="width:150px;">Edit User name:</span>

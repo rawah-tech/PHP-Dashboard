@@ -36,9 +36,7 @@ CREATE TABLE `area` (
 -- Dumping data for table `area`
 --
 
-INSERT INTO `area` (`id`, `area-name`) VALUES
-(2, 'Khartoum'),
-(3, 'Bahri');
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -67,12 +65,7 @@ CREATE TABLE `databasechangelog` (
 -- Dumping data for table `databasechangelog`
 --
 
-INSERT INTO `databasechangelog` (`ID`, `AUTHOR`, `FILENAME`, `DATEEXECUTED`, `ORDEREXECUTED`, `EXECTYPE`, `MD5SUM`, `DESCRIPTION`, `COMMENTS`, `TAG`, `LIQUIBASE`, `CONTEXTS`, `LABELS`, `DEPLOYMENT_ID`) VALUES
-('00000000000001', 'jhipster', 'config/liquibase/changelog/00000000000000_initial_schema.xml', '2022-03-08 11:24:39', 1, 'EXECUTED', '8:c5bfc567913b118109a43e981cd02883', 'createTable tableName=jhi_user; createTable tableName=jhi_authority; createTable tableName=jhi_user_authority; addPrimaryKey tableName=jhi_user_authority; addForeignKeyConstraint baseTableName=jhi_user_authority, constraintName=fk_authority_name, ...', '', NULL, '3.9.0', NULL, NULL, '6731461833'),
-('20200828160210-1', 'jhipster', 'config/liquibase/changelog/20200828160210_added_entity_Transaction.xml', '2022-03-08 11:24:39', 2, 'EXECUTED', '8:579f9ec3321ee7f366c548d75fcd5fc4', 'createTable tableName=transaction', '', NULL, '3.9.0', NULL, NULL, '6731461833'),
-('20200828160210-1-relations', 'jhipster', 'config/liquibase/changelog/20200828160210_added_entity_Transaction.xml', '2022-03-08 11:24:39', 3, 'EXECUTED', '8:d41d8cd98f00b204e9800998ecf8427e', 'empty', '', NULL, '3.9.0', NULL, NULL, '6731461833'),
-('20200828160310-1', 'jhipster', 'config/liquibase/changelog/20200828160310_added_entity_Terminal.xml', '2022-03-08 11:24:40', 4, 'EXECUTED', '8:d76a11835a0952c781b9e3a26962a5b5', 'createTable tableName=terminal', '', NULL, '3.9.0', NULL, NULL, '6731461833'),
-('20200828160310-1-relations', 'jhipster', 'config/liquibase/changelog/20200828160310_added_entity_Terminal.xml', '2022-03-08 11:24:41', 5, 'EXECUTED', '8:d41d8cd98f00b204e9800998ecf8427e', 'empty', '', NULL, '3.9.0', NULL, NULL, '6731461833');
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -91,8 +84,7 @@ CREATE TABLE `databasechangeloglock` (
 -- Dumping data for table `databasechangeloglock`
 --
 
-INSERT INTO `databasechangeloglock` (`ID`, `LOCKED`, `LOCKGRANTED`, `LOCKEDBY`) VALUES
-(1, b'0', NULL, NULL);
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -108,9 +100,7 @@ CREATE TABLE `jhi_authority` (
 -- Dumping data for table `jhi_authority`
 --
 
-INSERT INTO `jhi_authority` (`name`) VALUES
-('ROLE_ADMIN'),
-('ROLE_USER');
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -129,9 +119,7 @@ CREATE TABLE `jhi_persistent_audit_event` (
 -- Dumping data for table `jhi_persistent_audit_event`
 --
 
-INSERT INTO `jhi_persistent_audit_event` (`event_id`, `principal`, `event_date`, `event_type`) VALUES
-(1, 'admin', '2022-06-08 12:55:23', 'AUTHENTICATION_SUCCESS'),
-(2, 'admin', '2022-06-08 13:06:28', 'AUTHENTICATION_SUCCESS');
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -174,11 +162,7 @@ CREATE TABLE `jhi_user` (
 -- Dumping data for table `jhi_user`
 --
 
-INSERT INTO `jhi_user` (`id`, `login`, `password_hash`, `first_name`, `last_name`, `email`, `image_url`, `activated`, `lang_key`, `activation_key`, `reset_key`, `created_by`, `created_date`, `reset_date`, `last_modified_by`, `last_modified_date`) VALUES
-(1, 'system', '$2a$10$mE.qmcV0mFU5NcKh73TZx.z4ueI/.bDWbj0T1BYyqP481kGGarKLG', 'System', 'System', 'system@localhost', '', b'1', 'en', NULL, NULL, 'system', NULL, NULL, 'system', NULL),
-(2, 'anonymoususer', '$2a$10$j8S5d7Sr7.8VTOYNviDPOeWX8KcYILUVJBsYV83Y5NtECayypx9lO', 'Anonymous', 'User', 'anonymous@localhost', '', b'1', 'en', NULL, NULL, 'system', NULL, NULL, 'system', NULL),
-(3, 'admin', '$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC', 'Administrator', 'Administrator', 'admin@localhost', '', b'1', 'en', NULL, NULL, 'system', NULL, NULL, 'system', NULL),
-(4, 'user', '$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K', 'User', 'User', 'user@localhost', '', b'1', 'en', NULL, NULL, 'system', NULL, NULL, 'system', NULL);
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -195,12 +179,7 @@ CREATE TABLE `jhi_user_authority` (
 -- Dumping data for table `jhi_user_authority`
 --
 
-INSERT INTO `jhi_user_authority` (`user_id`, `authority_name`) VALUES
-(1, 'ROLE_ADMIN'),
-(1, 'ROLE_USER'),
-(3, 'ROLE_ADMIN'),
-(3, 'ROLE_USER'),
-(4, 'ROLE_USER');
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -229,13 +208,7 @@ CREATE TABLE `terminal` (
 -- Dumping data for table `terminal`
 --
 
-INSERT INTO `terminal` (`id`, `terminal_id`, `merchant_id`, `merchant_name`, `market_name`, `phone_no`, `s_im_serial_no`, `p_os_serial_no`, `bank_branch`, `accountnumber`, `location`, `user`, `active`, `area`) VALUES
-(2, '33', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, b'0', ''),
-(3, '765', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, b'1', ''),
-(4, '444', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, b'1', ''),
-(5, '66', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, b'0', ''),
-(8, '66666', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, b'1', 'new'),
-(9, '666', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, b'1', '2');
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -281,9 +254,7 @@ CREATE TABLE `transaction` (
 -- Dumping data for table `transaction`
 --
 
-INSERT INTO `transaction` (`id`, `client_id`, `terminal_id`, `tran_date_time`, `date`, `time`, `tran_amount`, `tran_fee`, `reference_number`, `response_status`, `service_name`, `user`, `system_trace_audit_number`, `p_an`, `mobile_no`, `exp_date`, `tran_currency_code`, `additional_amount`, `payee_id`, `personal_payment_info`, `to_card`, `to_account`, `cash_back_amount`, `response_code`, `additional_data`, `payees_count`, `working_key`, `service_id`, `phone_number`, `phone`, `approval_code`) VALUES
-(1, NULL, '1', NULL, '2020-06-03', NULL, 100, 200, NULL, NULL, 'purchase', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(2, NULL, '3', NULL, '2022-06-02', NULL, 600, 400, NULL, NULL, 'paypal', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- Sample data intentionally omitted; use synthetic fixtures only.
 
 -- --------------------------------------------------------
 
@@ -305,9 +276,7 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `first_name`, `password_hash`, `usertype`, `email`, `code`, `updated_time`) VALUES
-(3, 'tryyyyg', '', 'Admin', 'try@d.k', '', NULL),
-(4, 'rawah', '1234', 'Admin', 'rawah.014@gmail.com', 'JW31IFERVM', NULL);
+-- User seed rows removed: never publish credentials. Provision administrator accounts securely.
 
 --
 -- Indexes for dumped tables
@@ -440,3 +409,10 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+-- Persistent login throttling (also available as database/20261213_login_throttling.sql).
+CREATE TABLE IF NOT EXISTS auth_login_attempts (
+    bucket CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+    failures SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    window_started_at BIGINT UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

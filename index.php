@@ -245,7 +245,7 @@ include('include/footer.php');
 ?>
 
 <?php
-$connection = mysqli_connect("localhost", "root", "", "bdmw");
+// Use the authenticated, environment-configured database connection.
 $query = $connection->query("
     SELECT service_name as service, SUM(tran_amount) as amount ,SUM(tran_fee) as fee ,COUNT(service_name) as count
     FROM transaction

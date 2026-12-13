@@ -34,6 +34,7 @@ include('include/navbar.php');
                                     </div>
                                     <div class="card-header bg-light">
                                          <form method="POST" action="terminal-search.php">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                                                 <div class="form-group row ">
                                                     <label class="col-sm-2 col-form-label">Start Date </label>
                                                     <div class="col-sm-3">
@@ -93,7 +94,7 @@ include('include/navbar.php');
                                                         while ($row = mysqli_fetch_assoc($query_run)) {
                                                     ?>
                                                             <tr>
-                                                            <td><?php echo $row['service_name']; ?></td>
+                                                            <td><?php echo htmlspecialchars((string) $row['service_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo number_format($row['countid']); ?></td>
                                                                 <td><?php echo number_format($row['sumamount']); ?></td>
                                                                 <td><?php echo number_format($row['sumfee']); ?></td>

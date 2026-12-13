@@ -168,7 +168,7 @@ while ($row = mysqli_fetch_assoc($query_run)) {
                                             <?php
                                             //try
                                             if (isset($_GET['page_no']) && $_GET['page_no'] != "") {
-                                                $page_no = $_GET['page_no'];
+                                                $page_no = max(1, (int) filter_var($_GET['page_no'], FILTER_VALIDATE_INT));
                                             } else {
                                                 $page_no = 1;
                                             }
@@ -233,8 +233,8 @@ while ($row = mysqli_fetch_assoc($query_run)) {
                                                                     echo 'table-danger';
                                                                 }
                                                                 ?>">
-                                                                <td scope="row"><?php echo $row['id']; ?></td>
-                                                                <td><?php echo $row['terminal_id']; ?></td>
+                                                                <td scope="row"><?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['terminal_id'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php
                                                                   //  echo $row['oder_status'];
                                                                  if ($row['active'] == 1) {
@@ -243,16 +243,16 @@ while ($row = mysqli_fetch_assoc($query_run)) {
                                                                     echo 'inactive';
                                                                 }
                                                                 ?></td>
-                                                                <td><?php echo $row['merchant_id']; ?></td>
-                                                                <td><?php echo $row['merchant_name']; ?></td>
-                                                                <td><?php echo $row['market_name']; ?></td>
-                                                                <td><?php echo $row['phone_no']; ?></td>
-                                                                <td><?php echo $row['s_im_serial_no']; ?></td>
-                                                                <td><?php echo $row['p_os_serial_no']; ?></td>
-                                                                <td><?php echo $row['bank_branch']; ?></td>
-                                                                <td><?php echo $row['accountnumber']; ?></td>
-                                                                <td><?php echo $row['location']; ?></td>
-                                                                <td><?php echo $row['user']; ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['merchant_id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['merchant_name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['market_name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['phone_no'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['s_im_serial_no'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['p_os_serial_no'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['bank_branch'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['accountnumber'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['location'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['user'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 
                                                             </tr>
                                                     <?php
