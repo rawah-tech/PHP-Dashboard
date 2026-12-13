@@ -1,6 +1,7 @@
 <?php
 require"fpdf.php";
 include('../security.php');
+dashboard_require_admin();
 
 class myPDF extends FPDF{
     function header(){

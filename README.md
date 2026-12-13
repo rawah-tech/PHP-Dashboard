@@ -33,3 +33,5 @@ Run the CLI scripts on a trusted host and NEVER via a web server. Do not place a
 ## Validation
 
 GitHub Actions runs PHP syntax checks. Also test against a disposable MySQL database: valid login, bad login, legacy plaintext account rejection, missing or tampered CSRF (403), non-admin management denial (403), user/area/terminal changes, SQL-injection inputs, and date-filter report behavior. The workflow is **not** a full database-backed integration test.
+
+The detailed legacy XLS endpoints have been changed to allowlisted CSV exports. They exclude card, account, payment-information and working-key fields, escape spreadsheet formulas, and limit exports to 10,000 records. Use server-side network restrictions and retention controls for any sensitive datasets.

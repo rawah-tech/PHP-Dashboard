@@ -2,6 +2,9 @@
 require_once __DIR__ . '/auth.php';
 dashboard_require_login();
 require_once __DIR__ . '/dbconfig.php';
+header('Cache-Control: private, no-store');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: same-origin');
 
 // Revalidate the account and role on each request, so deleted or demoted
 // accounts cannot continue using old authenticated sessions.

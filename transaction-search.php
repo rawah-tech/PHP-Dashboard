@@ -1,5 +1,6 @@
 <?php
 include('security.php');
+dashboard_require_admin();
 if (isset($_POST['SearchBtn'])) {
     dashboard_verify_csrf();
     $StartDate = $_POST['StartDate'] ?? '';
@@ -115,23 +116,23 @@ $query = "SELECT *
                                                                 <td><?php echo htmlspecialchars((string) $row['service_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['user'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['system_trace_audit_number'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                                                <td><?php echo htmlspecialchars((string) $row['p_an'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                                                <td><?php echo htmlspecialchars((string) $row['mobile_no'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars('****' . substr((string) ($row['p_an'] ?? ''), -4), ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars('****' . substr((string) ($row['mobile_no'] ?? ''), -4), ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['exp_date'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['tran_currency_code'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['additional_amount'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['payee_id'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                                                <td><?php echo htmlspecialchars((string) $row['personal_payment_info'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                                                <td><?php echo htmlspecialchars((string) $row['to_card'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                                                <td><?php echo htmlspecialchars((string) $row['to_account'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td>[REDACTED]</td>
+                                                                <td><?php echo htmlspecialchars('****' . substr((string) ($row['to_card'] ?? ''), -4), ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars('****' . substr((string) ($row['to_account'] ?? ''), -4), ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['cash_back_amount'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['response_code'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['additional_data'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['payees_count'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                                                <td><?php echo htmlspecialchars((string) $row['working_key'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td>[REDACTED]</td>
                                                                 <td><?php echo htmlspecialchars((string) $row['service_id'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                                                <td><?php echo htmlspecialchars((string) $row['phone_number'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                                                <td><?php echo htmlspecialchars((string) $row['phone'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars('****' . substr((string) ($row['phone_number'] ?? ''), -4), ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars('****' . substr((string) ($row['phone'] ?? ''), -4), ENT_QUOTES, 'UTF-8'); ?></td>
                                                                 <td><?php echo htmlspecialchars((string) $row['approval_code'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                             </tr>
                                                             <?php
