@@ -102,7 +102,7 @@ while ($row = mysqli_fetch_assoc($query_run)) {
                                             <?php
                                             //try
                                             if (isset($_GET['page_no']) && $_GET['page_no'] != "") {
-                                                $page_no = $_GET['page_no'];
+                                                $page_no = max(1, (int) filter_var($_GET['page_no'], FILTER_VALIDATE_INT));
                                             } else {
                                                 $page_no = 1;
                                             }
@@ -153,8 +153,8 @@ while ($row = mysqli_fetch_assoc($query_run)) {
                                                         ?>
                                                                 <tr>
 
-                                                                    <td><?php echo $row['terminal_id']; ?></td>
-                                                                    <td><?php echo $row['countid']; ?></td>
+                                                                    <td><?php echo htmlspecialchars((string) $row['terminal_id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                    <td><?php echo htmlspecialchars((string) $row['countid'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                                     <td><?php echo number_format($row['sumamount']); ?></td>
                                                                     <td><?php echo number_format($row['sumfee']); ?></td>
 

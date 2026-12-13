@@ -36,14 +36,24 @@ include('include/navbar.php');
                                         <div class="table-responsive">
                                         <?php
                                                 if (isset($_POST['SearchBtn'])) {
-                                                    $StartDate = $_POST['StartDate'];
-                                                    $EndDate = $_POST['EndDate'];
+                                                    dashboard_verify_csrf();
+                                                    $StartDate = $_POST['StartDate'] ?? '';
+                                                    $EndDate = $_POST['EndDate'] ?? '';
+                                                    $start = DateTimeImmutable::createFromFormat('!Y-m-d', is_string($StartDate) ? $StartDate : '');
+                                                    $end = DateTimeImmutable::createFromFormat('!Y-m-d', is_string($EndDate) ? $EndDate : '');
+                                                    if (!$start || !$end || $start->format('Y-m-d') !== $StartDate || $end->format('Y-m-d') !== $EndDate || $start > $end) {
+                                                        http_response_code(400);
+                                                        exit('Invalid date range.');
+                                                    }
                                                     $query = "SELECT *
                                                     FROM transaction
-                                                    WHERE  date BETWEEN '$StartDate' AND '$EndDate'
+                                                    WHERE date BETWEEN ? AND ?
                                                      
                                                      ";
-                                                    $query_run = mysqli_query($connection, $query);
+                                                    $stmt = $connection->prepare($query);
+                                                    $stmt->bind_param('ss', $StartDate, $EndDate);
+                                                    $stmt->execute();
+                                                    $query_run = $stmt->get_result();
                                                 ?>
                                             <table class="table table-hover"  id="myTable">
                                                 <thead>
@@ -89,37 +99,37 @@ include('include/navbar.php');
                                                             while ($row = mysqli_fetch_assoc($query_run)) {
                                                         ?>
                                                             <tr>
-                                                                <td scope="row"><?php echo $row['id']; ?></td>
-                                                                <td><?php echo $row['client_id']; ?></td>
-                                                                <td><?php echo $row['terminal_id']; ?></td>
-                                                                <td><?php echo $row['tran_date_time']; ?></td>
-                                                                <td><?php echo $row['date']; ?></td>
-                                                                <td><?php echo $row['time']; ?></td>
-                                                                <td><?php echo $row['tran_amount']; ?></td>
-                                                                <td><?php echo $row['tran_fee']; ?></td>
-                                                                <td><?php echo $row['reference_number']; ?></td>
-                                                                <td><?php echo $row['response_status']; ?></td>
-                                                                <td><?php echo $row['service_name']; ?></td>
-                                                                <td><?php echo $row['user']; ?></td>
-                                                                <td><?php echo $row['system_trace_audit_number']; ?></td>
-                                                                <td><?php echo $row['p_an']; ?></td>
-                                                                <td><?php echo $row['mobile_no']; ?></td>
-                                                                <td><?php echo $row['exp_date']; ?></td>
-                                                                <td><?php echo $row['tran_currency_code']; ?></td>
-                                                                <td><?php echo $row['additional_amount']; ?></td>
-                                                                <td><?php echo $row['payee_id']; ?></td>
-                                                                <td><?php echo $row['personal_payment_info']; ?></td>
-                                                                <td><?php echo $row['to_card']; ?></td>
-                                                                <td><?php echo $row['to_account']; ?></td>
-                                                                <td><?php echo $row['cash_back_amount']; ?></td>
-                                                                <td><?php echo $row['response_code']; ?></td>
-                                                                <td><?php echo $row['additional_data']; ?></td>
-                                                                <td><?php echo $row['payees_count']; ?></td>
-                                                                <td><?php echo $row['working_key']; ?></td>
-                                                                <td><?php echo $row['service_id']; ?></td>
-                                                                <td><?php echo $row['phone_number']; ?></td>
-                                                                <td><?php echo $row['phone']; ?></td>
-                                                                <td><?php echo $row['approval_code']; ?></td>
+                                                                <td scope="row"><?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['client_id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['terminal_id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['tran_date_time'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['date'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['time'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['tran_amount'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['tran_fee'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['reference_number'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['response_status'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['service_name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['user'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['system_trace_audit_number'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['p_an'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['mobile_no'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['exp_date'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['tran_currency_code'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['additional_amount'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['payee_id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['personal_payment_info'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['to_card'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['to_account'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['cash_back_amount'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['response_code'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['additional_data'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['payees_count'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['working_key'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['service_id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['phone_number'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['phone'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                                                <td><?php echo htmlspecialchars((string) $row['approval_code'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                             </tr>
                                                             <?php
                                                             }

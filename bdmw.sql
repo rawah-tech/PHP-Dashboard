@@ -305,9 +305,7 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `first_name`, `password_hash`, `usertype`, `email`, `code`, `updated_time`) VALUES
-(3, 'tryyyyg', '', 'Admin', 'try@d.k', '', NULL),
-(4, 'rawah', '1234', 'Admin', 'rawah.014@gmail.com', 'JW31IFERVM', NULL);
+-- User seed rows removed: never publish credentials. Provision administrator accounts securely.
 
 --
 -- Indexes for dumped tables

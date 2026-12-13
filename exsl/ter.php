@@ -1,6 +1,6 @@
 <?php
-
-$connection = mysqli_connect("localhost","root","","bdmw");
+require_once __DIR__ . '/../security.php';
+dashboard_require_admin();
 $sql = "SELECT *
 FROM terminal";
 
@@ -26,19 +26,19 @@ while ($excel = mysqli_fetch_assoc($result))
     $output.='<tr>
   
     
-                                                                    <th align = "center">'.$excel['id'].'</th>
-                                                               <th align = "center">'.$excel['terminal_id'].'</th>
-                                                                <th align = "center">'.$excel['active'].'</th>
-                                                                    <th align = "center">'.$excel['merchant_id'].'</th>
-                                                                    <th align = "center">'.$excel['merchant_name'].'</th>
-                                                                    <th align = "center">'.$excel['market_name'].'</th>
-                                                                    <th align = "center">'.$excel['phone_no'].'</th>
-                                                                    <th align = "center">'.$excel['s_im_serial_no'].'</th>
-                                                                    <th align = "center">'.$excel['p_os_serial_no'].'</th>
-                                                                    <th align = "center">'.$excel['bank_branch'].'</th>
-                                                                    <th align = "center">'.$excel['accountnumber'].'</th>
-                                                                    <th align = "center">'.$excel['location'].'</th>
-                                                                    <th align = "center">'.$excel['user'].'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['id'], ENT_QUOTES, 'UTF-8').'</th>
+                                                               <th align = "center">'.htmlspecialchars((string) $excel['terminal_id'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                <th align = "center">'.htmlspecialchars((string) $excel['active'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['merchant_id'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['merchant_name'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['market_name'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['phone_no'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['s_im_serial_no'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['p_os_serial_no'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['bank_branch'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['accountnumber'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['location'], ENT_QUOTES, 'UTF-8').'</th>
+                                                                    <th align = "center">'.htmlspecialchars((string) $excel['user'], ENT_QUOTES, 'UTF-8').'</th>
     </tr>';
 }
 $output.='</table>';

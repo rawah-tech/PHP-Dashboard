@@ -1,6 +1,6 @@
 <?php
-
-$connection = mysqli_connect("localhost","root","","bdmw");
+require_once __DIR__ . '/../security.php';
+dashboard_require_admin();
 $sql = "SELECT *
 FROM transaction";
 
@@ -42,37 +42,37 @@ $output ='<table>
 while ($excel = mysqli_fetch_assoc($result)) 
 {
     $output.='<tr>
-    <th align = "center">'.$excel['id'].'</th>
-    <th align = "center">'.$excel['client_id'].'</th>
-    <th align = "center">'.$excel['terminal_id'].'</th>
-    <th align = "center">'.$excel['tran_date_time'].'</th>
-    <th align = "center">'.$excel['date'].'</th>
-    <th align = "center">'.$excel['time'].'</th>
-    <th align = "center">'.$excel['tran_amount'].'</th>
-    <th align = "center">'.$excel['tran_fee'].'</th>
-    <th align = "center">'.$excel['reference_number'].'</th>
-    <th align = "center">'.$excel['response_status'].'</th>
-    <th align = "center">'.$excel['service_name'].'</th>
-    <th align = "center">'.$excel['user'].'</th>
-    <th align = "center">'.$excel['system_trace_audit_number'].'</th>
-    <th align = "center">'.$excel['p_an'].'</th>
-    <th align = "center">'.$excel['mobile_no'].'</th>
-    <th align = "center">'.$excel['exp_date'].'</th>
-    <th align = "center">'.$excel['tran_currency_code'].'</th>
-    <th align = "center">'.$excel['additional_amount'].'</th>
-    <th align = "center">'.$excel['payee_id'].'</th>
-    <th align = "center">'.$excel['personal_payment_info'].'</th>
-    <th align = "center">'.$excel['to_card'].'</th>
-    <th align = "center">'.$excel['to_account'].'</th>
-    <th align = "center">'.$excel['cash_back_amount'].'</th>
-    <th align = "center">'.$excel['response_code'].'</th>
-    <th align = "center">'.$excel['additional_data'].'</th>
-    <th align = "center">'.$excel['payees_count'].'</th>
-    <th align = "center">'.$excel['working_key'].'</th>
-    <th align = "center">'.$excel['service_id'].'</th>
-    <th align = "center">'.$excel['phone_number'].'</th>
-    <th align = "center">'.$excel['phone'].'</th>
-    <th align = "center">'.$excel['approval_code'].'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['id'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['client_id'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['terminal_id'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['tran_date_time'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['date'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['time'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['tran_amount'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['tran_fee'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['reference_number'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['response_status'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['service_name'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['user'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['system_trace_audit_number'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['p_an'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['mobile_no'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['exp_date'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['tran_currency_code'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['additional_amount'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['payee_id'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['personal_payment_info'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['to_card'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['to_account'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['cash_back_amount'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['response_code'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['additional_data'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['payees_count'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['working_key'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['service_id'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['phone_number'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['phone'], ENT_QUOTES, 'UTF-8').'</th>
+    <th align = "center">'.htmlspecialchars((string) $excel['approval_code'], ENT_QUOTES, 'UTF-8').'</th>
     </tr>';
 }
 $output.='</table>';

@@ -1,9 +1,10 @@
-<?php  
-//export.php  
-$connect = mysqli_connect("localhost", "root", "", "bdmw");
+<?php
+require_once __DIR__ . '/security.php';
+dashboard_require_admin();
+$connect = $connection;
 $output = '';
-if(isset($_POST["export"]))
-{
+if(isset($_POST['export'])) {
+ dashboard_verify_csrf();
  $query = "SELECT * FROM transaction";
  $result = mysqli_query($connect, $query);
  if(mysqli_num_rows($result) > 0)

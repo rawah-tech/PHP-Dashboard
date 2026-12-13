@@ -33,9 +33,12 @@ include('include/navbar.php');
                                         <?php
                     
                     if(isset($_POST['EditBtn'])){
-                        $id = $_POST['EditId'];
-                        $query = "SELECT * FROM users WHERE id='$id'";
-                        $query_run = mysqli_query($connection,$query);
+                        $id = filter_var($_POST['EditId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                         if ($id === false) { http_response_code(400); exit('Invalid terminal identifier.'); }
+                         $stmt = $connection->prepare('SELECT * FROM terminal WHERE id = ?');
+                         $stmt->bind_param('i', $id);
+                         $stmt->execute();
+                         $query_run = $stmt->get_result();
 
                         foreach($query_run as $row){
                             ?>
@@ -43,7 +46,7 @@ include('include/navbar.php');
                                                         <div class="form-group">
                                                             <label for="exampleInputEmail1">Terminal id</label>
                                                             <input type="number" class="form-control" required  name="terminal" placeholder="Enter terminal id"
-                                                            value="<?php echo $row['terminal_id']; ?>">
+                                                            value="<?php echo htmlspecialchars((string) $row['terminal_id'], ENT_QUOTES, 'UTF-8'); ?>">
                                                         </div>
                                                         <div class="form-group">
                                                             <label for="exampleFormControlSelect1">Area</label>
@@ -58,7 +61,7 @@ $query_run2 = mysqli_query($connection, $query2);
 if (mysqli_num_rows($query_run2) > 0) {
     while ($row2 = mysqli_fetch_assoc($query_run2)) {
 ?>
-                                                                       <option class="form-control" value=<?php echo $row2['id']; ?>><?php echo $row2['area-name']; ?></option>
+                                                                       <option class="form-control" value=<?php echo htmlspecialchars((string) $row2['id'], ENT_QUOTES, 'UTF-8'); ?>><?php echo htmlspecialchars((string) $row2['area-name'], ENT_QUOTES, 'UTF-8'); ?></option>
                                                         <?php
                                                             }
                                                         } else {

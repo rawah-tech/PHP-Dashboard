@@ -30,6 +30,7 @@ include('include/navbar.php');
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <form action="manage.php" method="POST">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(dashboard_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                                                         <div class="form-group">
                                                             <label >Area Name</label>
                                                             <input type="text" class="form-control" required  name="area" placeholder="Enter area name">
@@ -72,17 +73,17 @@ include('include/navbar.php');
                                                 ?>
                                                     <tr>
                                                         <td>
-                                                            <h6 id="iddd<?php echo $row['id']; ?>" class="m-0"><?php echo $row['id']; ?></h6>
+                                                            <h6 id="iddd<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
-                                                            <h6 id="area<?php echo $row['id']; ?>" class="m-0"><?php echo $row['area-name']; ?></h6>
+                                                            <h6 id="area<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="m-0"><?php echo htmlspecialchars((string) $row['area-name'], ENT_QUOTES, 'UTF-8'); ?></h6>
                                                         </td>
                                                         <td>
                                                             <a  data-toggle="modal" data-target="#delete-area" class="label theme-bg2 text-white f-12">Delete</a>
                                                             <?php
                                                             include('delete-area.php');
                                                             ?>
-                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo $row['id']; ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
+                                                            <button type="button" style=" background-color: white;border: none;" class="edit" value="<?php echo htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8'); ?>"><a href="#!" class="label theme-bg text-white f-12 edit">Edit</a></button>
                                                         
                                                     </td>
                                                     </tr>
