@@ -17,7 +17,8 @@ Legacy PHP/MySQL reporting dashboard. **For local evaluation only.** Authenticat
 1. From a private shell with DB credentials in the process environment, run: php scripts/migrate-passwords.php (once only).
 2. This hashes nonblank plaintext passwords and skips already hashed values; blank passwords stay disabled. Require all existing users to change their passwords to new unique strong values after migration.
 3. For a fresh database with no administrator, set temporary DASHBOARD_ADMIN_NAME, DASHBOARD_ADMIN_EMAIL, and DASHBOARD_ADMIN_PASSWORD (12–72 bytes) in a secure local CLI environment. Then run php scripts/create-admin.php and clear those variables immediately.
-4. Open auth-signin.php; sign in using username and password, not a supplied role.
+4. Before deploying to an existing database, apply database/20261213_login_throttling.sql using a privileged migration account. The app's own database account should not require schema-changing permissions.
+5. Open auth-signin.php; sign in using username and password, not a supplied role.
 
 Run the CLI scripts on a trusted host and NEVER via a web server. Do not place actual passwords in shell history. If the publicly committed demo password was reused anywhere, rotate it immediately. Removing sample rows from the latest commit does not erase them from old Git history.
 
@@ -35,3 +36,5 @@ Run the CLI scripts on a trusted host and NEVER via a web server. Do not place a
 GitHub Actions runs PHP syntax checks. Also test against a disposable MySQL database: valid login, bad login, legacy plaintext account rejection, missing or tampered CSRF (403), non-admin management denial (403), user/area/terminal changes, SQL-injection inputs, and date-filter report behavior. The workflow is **not** a full database-backed integration test.
 
 The detailed legacy XLS endpoints have been changed to allowlisted CSV exports. They exclude card, account, payment-information and working-key fields, escape spreadsheet formulas, and limit exports to 10,000 records. Use server-side network restrictions and retention controls for any sensitive datasets.
+
+Login attempts are persistently limited to five failures per username/IP bucket per 15-minute window. Deploy an upstream IP-wide rate limiter as well and monitor account-guessing attacks.

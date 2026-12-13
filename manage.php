@@ -27,6 +27,9 @@ if (isset($_POST['login-btn'])) {
         dashboard_flash_redirect('auth-signin.php', 'Invalid username or password.');
     }
 
+    require_once __DIR__ . '/login_rate_limit.php';
+    dashboard_check_login_limit($connection, $username);
+
     $stmt = $connection->prepare('SELECT id, first_name, password_hash, usertype FROM users WHERE first_name = ? LIMIT 1');
     $stmt->bind_param('s', $username);
     $stmt->execute();
@@ -37,9 +40,11 @@ if (isset($_POST['login-btn'])) {
     // Reject legacy plaintext values; run scripts/migrate-passwords.php first.
     if (!$found || !is_string($storedHash) || !password_verify($password, $storedHash) ||
         !in_array($role, ['Admin', 'Supervisor', 'Merchant', 'User'], true)) {
+        dashboard_record_login_failure($connection, $username);
         dashboard_flash_redirect('auth-signin.php', 'Invalid username or password.');
     }
 
+    dashboard_clear_login_failures($connection, $username);
     session_regenerate_id(true);
     $_SESSION['user_id'] = (int) $userId;
     $_SESSION['username'] = $storedName;

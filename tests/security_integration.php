@@ -109,6 +109,21 @@ verify($status === 303, 'Incorrect password rejected');
     'login-btn'=>'1', 'first_name'=>'UnmigratedUser', 'password'=>'still-plaintext', 'csrf_token'=>$csrf,
 ], $guest);
 verify($status === 303, 'Unmigrated plaintext password rejected');
+
+$attackSession = [];
+[$status, $html] = httpRequest('auth-signin.php', null, $attackSession);
+$attackCsrf = token($html);
+for ($i = 0; $i < 5; $i++) {
+    [$status] = httpRequest('manage.php', [
+        'login-btn'=>'1','first_name'=>'NoSuchAccount','password'=>'not-the-password','csrf_token'=>$attackCsrf,
+    ], $attackSession);
+    verify($status === 303, 'Invalid login attempt recorded');
+}
+[$status] = httpRequest('manage.php', [
+    'login-btn'=>'1','first_name'=>'NoSuchAccount','password'=>'not-the-password','csrf_token'=>$attackCsrf,
+], $attackSession);
+verify($status === 429, 'Repeated authentication attempts are rate-limited');
+
 [$status] = httpRequest('manage.php', [
     'login-btn'=>'1', 'first_name'=>'SecurityAdmin', 'password'=>'AdminPassword12345!', 'csrf_token'=>$csrf,
 ], $guest);
