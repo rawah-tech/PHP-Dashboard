@@ -2,6 +2,18 @@
 include('security.php');
 
 include('access.php');
+if (isset($_POST['SearchBtn'])) {
+    dashboard_verify_csrf();
+    $StartDate = $_POST['StartDate'] ?? '';
+    $EndDate = $_POST['EndDate'] ?? '';
+    $start = DateTimeImmutable::createFromFormat('!Y-m-d', is_string($StartDate) ? $StartDate : '');
+    $end = DateTimeImmutable::createFromFormat('!Y-m-d', is_string($EndDate) ? $EndDate : '');
+    if (!$start || !$end || $start->format('Y-m-d') !== $StartDate ||
+        $end->format('Y-m-d') !== $EndDate || $start > $end) {
+        http_response_code(400);
+        exit('Invalid date range.');
+    }
+}
 include('include/header.php');
 include('include/navbar.php');
 
@@ -77,16 +89,7 @@ while ($row = mysqli_fetch_assoc($query_run)) {
                                         <div class="table-responsive">
                                         <?php
                                                 if (isset($_POST['SearchBtn'])) {
-                                                    dashboard_verify_csrf();
-                                                    $StartDate = $_POST['StartDate'] ?? '';
-                                                    $EndDate = $_POST['EndDate'] ?? '';
-                                                    $start = DateTimeImmutable::createFromFormat('!Y-m-d', is_string($StartDate) ? $StartDate : '');
-                                                    $end = DateTimeImmutable::createFromFormat('!Y-m-d', is_string($EndDate) ? $EndDate : '');
-                                                    if (!$start || !$end || $start->format('Y-m-d') !== $StartDate || $end->format('Y-m-d') !== $EndDate || $start > $end) {
-                                                        http_response_code(400);
-                                                        exit('Invalid date range.');
-                                                    }
-                                                    $query = "SELECT terminal_id,COUNT(id) as countid,SUM(tran_amount) as sumamount,SUM(tran_fee) as sumfee
+$query = "SELECT terminal_id,COUNT(id) as countid,SUM(tran_amount) as sumamount,SUM(tran_fee) as sumfee
                                                      FROM transaction
                                                      WHERE date BETWEEN ? AND ?
                                                      GROUP BY terminal_id 
