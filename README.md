@@ -12,7 +12,7 @@ Legacy PHP/MySQL reporting dashboard. **For local evaluation only.** Authenticat
 
 ## Existing database upgrade
 
-**Back up your database first.** Prior code stored user passwords in plaintext. The new login only accepts password hashes.
+**Back up your database first.** Prior code stored user passwords in plaintext. The historical SQL dump also included user and transaction sample rows; the current dump no longer contains INSERT data. The new login only accepts password hashes.
 
 1. From a private shell with DB credentials in the process environment, run: php scripts/migrate-passwords.php (once only).
 2. This hashes nonblank plaintext passwords and skips already hashed values; blank passwords stay disabled. Require all existing users to change their passwords to new unique strong values after migration.

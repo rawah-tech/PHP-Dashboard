@@ -39,12 +39,21 @@ function dashboard_verify_csrf(): void
     }
 }
 
+function dashboard_login_url(): string
+{
+    $path = str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php')));
+    if (in_array(basename($path), ['exsl', 'fpdf'], true)) {
+        $path = dirname($path);
+    }
+    return rtrim($path, '/') . '/auth-signin.php';
+}
+
 function dashboard_require_login(): void
 {
     dashboard_start_session();
     if (empty($_SESSION['user_id']) || !is_numeric($_SESSION['user_id']) ||
         !in_array($_SESSION['usertype'] ?? '', ['Admin', 'Supervisor', 'Merchant', 'User'], true)) {
-        header('Location: auth-signin.php', true, 302);
+        header('Location: ' . dashboard_login_url(), true, 302);
         exit;
     }
 }

@@ -9,7 +9,7 @@ $name = getenv('DB_NAME') ?: 'bdmw';
 $user = getenv('DB_USER');
 $password = getenv('DB_PASSWORD');
 
-if ($user === false || $user === '' || $password === false) {
+if ($user === false || $user === '' || ($password === false || $password === '')) {
     error_log('PHP-Dashboard database credentials are not configured.');
     http_response_code(503);
     exit('Database configuration is unavailable.');
